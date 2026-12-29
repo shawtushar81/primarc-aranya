@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #133128;
+  --color-forest-deep: #0c221b;
+  --color-forest-soft: #1b4337;
+  --color-limestone: #f7f5f0;
+  --color-limestone-dark: #ece8de;
+  --color-champagne: #b89552;
+  --color-champagne-light: #d2b47a;
+  --color-charcoal: #1c1c1c;
+  --color-charcoal-muted: #4a4a48;
+
+  --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f5f0;
+    color: #1c1c1c;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f7f5f0;
+    color: #1c1c1c;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: #133128;
+    color: #f7f5f0;
+  }
+}
+
+.hairline-gold {
+  border-color: rgba(184, 149, 82, 0.35);
+}
+
+.hairline-forest {
+  border-color: rgba(19, 49, 40, 0.14);
+}
