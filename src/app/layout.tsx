@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { ACTIVE_PROJECT } from "@/config";
+import { AppShellChrome } from "@/components/AppShellChrome";
 import { LeadModalProvider } from "@/components/LeadModalContext";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyMobileBar } from "@/components/StickyMobileBar";
-import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
 import "./globals.css";
+
+const { project, siteConfig, theme } = ACTIVE_PROJECT;
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -23,12 +23,34 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.domain),
+  metadataBase: new URL(siteConfig.domain),
   title: {
-    default: `${PROJECT_DATA.name} | Kasba, Kolkata | WBRERA Verified Guide`,
-    template: `%s | ${PROJECT_DATA.name}`,
+    default: `${project.name} | ${project.address.locality}, ${project.address.city} | WBRERA Verified Guide`,
+    template: `%s | ${project.name}`,
   },
-  description: `${PROJECT_DATA.name} (also searched as ${PROJECT_DATA.alternateSpelling}) by ${PROJECT_DATA.developer} at ${PROJECT_DATA.address.fullAddress}. ${PROJECT_DATA.elevation}, ${PROJECT_DATA.totalUnits} apartments, 3–5 BHK. WBRERA: ${PROJECT_DATA.wbreraNumber}.`,
+  description: `${project.name} (also searched as ${project.alternateSpelling}) by ${project.developer} at ${project.address.fullAddress}. ${project.elevation}, ${project.totalUnits} apartments. WBRERA: ${project.wbreraNumber}.`,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: project.name,
+    url: siteConfig.domain,
+    title: `${project.name} | ${project.address.locality}, ${project.address.city}`,
+    description: `${project.name} (${project.alternateSpelling}) — ${project.address.fullAddress}. ${project.wbreraNumber}.`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${project.name} (${project.alternateSpelling}) — ${project.wbreraNumber}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${project.name} | ${project.address.locality}, ${project.address.city}`,
+    description: `${project.elevation} | ${project.totalUnits} Units | ${project.expectedPossession} Possession • ${project.wbreraNumber}`,
+    images: ["/twitter-image"],
+  },
 };
 
 export default function RootLayout({
@@ -36,12 +58,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const ga4Id = SITE_CONFIG.ga4MeasurementId;
-  const pixelId = SITE_CONFIG.metaPixelId;
+  const ga4Id = siteConfig.ga4MeasurementId;
+  const pixelId = siteConfig.metaPixelId;
+
+  const themeVars = {
+    "--color-brand-primary": theme.primary,
+    "--color-brand-primary-deep": theme.primaryDeep,
+    "--color-brand-primary-soft": theme.primarySoft,
+    "--color-brand-surface": theme.surface,
+    "--color-brand-surface-dark": theme.surfaceDark,
+    "--color-brand-accent": theme.accent,
+    "--color-brand-accent-light": theme.accentLight,
+    "--color-brand-ink": theme.ink,
+    "--color-brand-ink-muted": theme.inkMuted,
+  } as React.CSSProperties;
 
   return (
     <html
       lang="en-IN"
+      style={themeVars}
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-limestone text-charcoal antialiased">
@@ -68,12 +103,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <StickyMobileBar />
+          <AppShellChrome>{children}</AppShellChrome>
         </LeadModalProvider>
       </body>
     </html>

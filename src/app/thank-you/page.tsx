@@ -20,7 +20,10 @@ export default function ThankYouPage() {
       <Suspense
         fallback={
           <div className="mx-auto max-w-2xl border hairline-forest bg-white p-12 text-center text-sm text-charcoal-muted">
-            Loading confirmation&hellip;
+            <h1 className="font-serif text-4xl font-medium text-forest">
+              Thank You for Your Interest
+            </h1>
+            <p className="mt-3">Loading confirmation&hellip;</p>
           </div>
         }
       >

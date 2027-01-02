@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileText, Info, Receipt } from "lucide-react";
+import { BudgetEmiEstimator } from "@/components/BudgetEmiEstimator";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { OpenLeadButton } from "@/components/OpenLeadButton";
 import { PageHero } from "@/components/PageHero";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
+import { WbreraLink } from "@/components/WbreraLink";
 import { FAQS } from "@/data/faqs";
 import { PROJECT_DATA } from "@/data/projectData";
 import { buildPageMetadata } from "@/lib/seo";
@@ -152,7 +154,12 @@ export default function PriceListPage() {
               <strong>Strict Zero-Guesswork Policy:</strong> No estimated or
               unverified rupee figures are published on this page. Select any
               configuration below to request the official developer cost sheet,
-              payment plan, and stamped allotment terms.
+              payment plan, and stamped allotment terms. Verify registration on{" "}
+              <WbreraLink
+                label="rera.wb.gov.in"
+                className="inline-flex items-center gap-1 font-semibold text-forest underline decoration-champagne underline-offset-2 hover:text-champagne"
+              />
+              .
             </p>
           </div>
 
@@ -176,6 +183,8 @@ export default function PriceListPage() {
               Compare Interactive Floor Plans
             </Link>
           </div>
+
+          <BudgetEmiEstimator />
 
           {/* West Bengal Homebuyer Cost Checklist */}
           <div className="mt-20 grid gap-10 lg:grid-cols-12">
@@ -243,7 +252,7 @@ export default function PriceListPage() {
         </div>
       </section>
 
-      <SiblingLinks currentPath="/price-list" />
+      <RelatedPagesStrip currentPath="/price-list" />
     </>
   );
 }

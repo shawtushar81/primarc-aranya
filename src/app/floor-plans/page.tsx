@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { FloorPlanTabs } from "@/components/FloorPlanTabs";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { PageHero } from "@/components/PageHero";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
 import { PROJECT_DATA } from "@/data/projectData";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -73,7 +73,7 @@ export default function FloorPlansPage() {
         </div>
       </section>
 
-      <SiblingLinks currentPath="/floor-plans" />
+      <RelatedPagesStrip currentPath="/floor-plans" />
     </>
   );
 }

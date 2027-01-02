@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
-import { PROJECT_IMAGES } from "@/data/siteContent";
 
 interface PageMetadataOptions {
   title: string;
@@ -47,10 +46,10 @@ export function buildPageMetadata({
       url: canonicalUrl,
       images: [
         {
-          url: `${SITE_URL}${PROJECT_IMAGES.hero.src}`,
+          url: `${SITE_URL}/opengraph-image`,
           width: 1200,
-          height: 675,
-          alt: PROJECT_IMAGES.hero.alt,
+          height: 630,
+          alt: `${PROJECT_DATA.name} (${PROJECT_DATA.alternateSpelling}) — ${PROJECT_DATA.wbreraNumber}`,
         },
       ],
     },
@@ -58,7 +57,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}${PROJECT_IMAGES.hero.src}`],
+      images: [`${SITE_URL}/twitter-image`],
     },
   };
 }

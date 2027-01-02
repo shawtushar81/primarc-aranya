@@ -4,6 +4,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SiblingLinks } from "@/components/SiblingLinks";
+import { WbreraLink } from "@/components/WbreraLink";
 import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
 import {
   buildPageMetadata,
@@ -94,7 +95,7 @@ export default function EnquirePage() {
                       WBRERA Number
                     </dt>
                     <dd className="font-mono font-semibold text-forest">
-                      {PROJECT_DATA.wbreraNumber}
+                      <WbreraLink className="inline-flex items-center gap-1 underline decoration-champagne underline-offset-2 hover:text-champagne" />
                     </dd>
                   </div>
                   <div>

@@ -4,7 +4,7 @@ import { CopyReraButton } from "@/components/CopyReraButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { PageHero } from "@/components/PageHero";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
 import { FAQS } from "@/data/faqs";
 import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
 import { buildPageMetadata } from "@/lib/seo";
@@ -222,7 +222,7 @@ export default function ReraSpecificationsPage() {
         </div>
       </section>
 
-      <SiblingLinks currentPath="/rera-specifications" />
+      <RelatedPagesStrip currentPath="/rera-specifications" />
     </>
   );
 }

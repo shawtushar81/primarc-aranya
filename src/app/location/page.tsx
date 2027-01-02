@@ -12,7 +12,9 @@ import { ComparisonTable } from "@/components/ComparisonTable";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { MapFacade } from "@/components/MapFacade";
 import { PageHero } from "@/components/PageHero";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
+import { SiteProgressGallery } from "@/components/SiteProgressGallery";
+import { WbreraLink } from "@/components/WbreraLink";
 import { PROJECT_DATA, type ConnectivityItem } from "@/data/projectData";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -159,7 +161,9 @@ export default function LocationPage() {
                   incorrectly show 713403. The verified Kasba Ward No. 91 site
                   address carries Kolkata pin code{" "}
                   <strong>{PROJECT_DATA.address.postalCode}</strong>. Confirm on
-                  WBRERA ({PROJECT_DATA.wbreraNumber}).
+                  WBRERA (
+                  <WbreraLink className="inline-flex items-center gap-1 font-mono font-semibold text-forest underline decoration-champagne underline-offset-2 hover:text-champagne" />
+                  ).
                 </p>
               </div>
             </div>
@@ -205,10 +209,14 @@ export default function LocationPage() {
               />
             </div>
           </div>
+
+          <div className="mt-16">
+            <SiteProgressGallery />
+          </div>
         </div>
       </section>
 
-      <SiblingLinks currentPath="/location" />
+      <RelatedPagesStrip currentPath="/location" />
     </>
   );
 }

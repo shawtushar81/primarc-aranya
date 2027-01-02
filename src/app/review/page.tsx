@@ -10,7 +10,9 @@ import {
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { OpenLeadButton } from "@/components/OpenLeadButton";
 import { PageHero } from "@/components/PageHero";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
+import { SiteProgressGallery } from "@/components/SiteProgressGallery";
+import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -122,6 +124,14 @@ export default function ReviewPage() {
             </section>
           </div>
 
+          <div className="mt-14">
+            <YouTubeFacade />
+          </div>
+
+          <div className="mt-10">
+            <SiteProgressGallery />
+          </div>
+
           <section className="mt-14 border hairline-forest bg-forest p-8 text-limestone sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-champagne-light">
               Recommended Next Reads
@@ -186,7 +196,7 @@ export default function ReviewPage() {
         </div>
       </article>
 
-      <SiblingLinks currentPath="/review" />
+      <RelatedPagesStrip currentPath="/review" />
     </>
   );
 }

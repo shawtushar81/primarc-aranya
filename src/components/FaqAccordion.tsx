@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import type { FaqItem } from "@/data/faqs";
+
+interface FaqEntry {
+  question: string;
+  answer: string;
+}
 
 interface FaqAccordionProps {
-  items: readonly FaqItem[];
+  items: readonly FaqEntry[];
 }
 
 export function FaqAccordion({ items }: FaqAccordionProps) {

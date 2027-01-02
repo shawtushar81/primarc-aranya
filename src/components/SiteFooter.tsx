@@ -1,26 +1,36 @@
 import Link from "next/link";
-import { ExternalLink, ShieldCheck } from "lucide-react";
-import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
-import { NAV_ITEMS, PORTAL_DISCLAIMER } from "@/data/siteContent";
+import { ShieldCheck } from "lucide-react";
+import { ACTIVE_PROJECT } from "@/config";
+import { WbreraLink } from "@/components/WbreraLink";
 
 export function SiteFooter() {
+  const {
+    project,
+    siteConfig,
+    navItems,
+    disclaimer,
+    headToHeadComparisons,
+    nearbyMatrixSlug,
+    blogPosts,
+  } = ACTIVE_PROJECT;
+
   return (
     <footer className="border-t border-champagne/40 bg-forest-deep text-limestone">
       <div className="mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-10 lg:pb-16">
         <div className="grid gap-12 border-b border-limestone/15 pb-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-serif text-3xl font-medium tracking-[0.05em] text-limestone">
-              {PROJECT_DATA.name}
+              {project.name}
             </p>
             <p className="mt-2 text-xs uppercase tracking-[0.22em] text-champagne-light">
-              By {PROJECT_DATA.developer} &middot; Architect: {PROJECT_DATA.architect}
+              By {project.developer} &middot; Architect: {project.architect}
             </p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-limestone/80">
-              {PROJECT_DATA.address.fullAddress}
+              {project.address.fullAddress}
             </p>
             <p className="mt-3 text-xs tracking-wide text-limestone/65">
-              Also searched as &ldquo;{PROJECT_DATA.alternateSpelling}&rdquo; &middot;{" "}
-              {PROJECT_DATA.siteOfficeHours}
+              Also searched as &ldquo;{project.alternateSpelling}&rdquo; &middot;{" "}
+              {project.siteOfficeHours}
             </p>
           </div>
 
@@ -34,7 +44,7 @@ export function SiteFooter() {
                   Home
                 </Link>
               </li>
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -49,55 +59,51 @@ export function SiteFooter() {
 
           <div className="lg:col-span-3">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-champagne-light">
-              Guides &amp; Compliance
+              Comparisons &amp; Guides
             </h2>
             <ul className="mt-5 space-y-2.5 text-sm text-limestone/80">
+              {headToHeadComparisons.map((comp) => (
+                <li key={comp.slug}>
+                  <Link
+                    href={`/compare/${comp.slug}`}
+                    className="transition-colors hover:text-champagne-light"
+                  >
+                    {comp.breadcrumbLabel}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
-                  href="/compare/primarc-aaranya-vs-primarc-aahana"
+                  href={`/compare/${nearbyMatrixSlug}`}
                   className="transition-colors hover:text-champagne-light"
                 >
-                  Aaranya vs Primarc Aahana
+                  Nearby Projects Matrix
+                </Link>
+              </li>
+              {blogPosts.map((post) => (
+                <li key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="transition-colors hover:text-champagne-light"
+                  >
+                    {post.breadcrumbLabel}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/review"
+                  className="transition-colors hover:text-champagne-light"
+                >
+                  Honest Review &amp; Audit
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/compare/primarc-aaranya-vs-nearby-projects"
+                  href="/faq"
                   className="transition-colors hover:text-champagne-light"
                 >
-                  Compare Nearby Projects
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog/luxury-projects-near-acropolis-mall-kasba"
-                  className="transition-colors hover:text-champagne-light"
-                >
-                  Acropolis Mall &amp; Kasba Guide
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/disclaimer"
-                  className="transition-colors hover:text-champagne-light"
-                >
-                  Disclaimer
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="transition-colors hover:text-champagne-light"
-                >
-                  Privacy Policy (DPDP)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/enquire"
-                  className="transition-colors hover:text-champagne-light"
-                >
-                  Enquire
+                  Frequently Asked Questions
                 </Link>
               </li>
             </ul>
@@ -115,17 +121,12 @@ export function SiteFooter() {
                     Project WBRERA ID
                   </p>
                   <p className="mt-1 font-mono text-xs font-semibold tracking-wider text-limestone">
-                    {PROJECT_DATA.wbreraNumber}
+                    <WbreraLink className="inline-flex items-center gap-1 hover:text-champagne-light" />
                   </p>
-                  <a
-                    href={PROJECT_DATA.wbreraPortalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <WbreraLink
+                    label="Verify on rera.wb.gov.in"
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-champagne-light underline-offset-4 hover:underline"
-                  >
-                    Verify on rera.wb.gov.in
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  />
                 </div>
               </div>
               <div className="mt-4 border-t border-limestone/15 pt-3">
@@ -133,7 +134,7 @@ export function SiteFooter() {
                   Channel Partner Agent ID
                 </p>
                 <p className="mt-1 font-mono text-xs text-champagne-light">
-                  {SITE_CONFIG.wbreraAgentId}
+                  {siteConfig.wbreraAgentId}
                 </p>
               </div>
             </div>
@@ -143,24 +144,31 @@ export function SiteFooter() {
         <div className="pt-8">
           <div className="border-l-2 border-champagne pl-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-light">
-              {PORTAL_DISCLAIMER.role}
+              {disclaimer.role}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-limestone/75">
-              {PORTAL_DISCLAIMER.text}
+              {disclaimer.text}
             </p>
           </div>
           <div className="mt-6 flex flex-col gap-2 text-xs text-limestone/60 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              &copy; {new Date().getFullYear()} {SITE_CONFIG.brandPortalName}
+              &copy; {new Date().getFullYear()} {siteConfig.brandPortalName} &middot;{" "}
+              <span className="font-medium text-champagne-light">
+                Marketed by {siteConfig.partnerCompanyName}
+              </span>
             </p>
             <p>
-              Last Verified: {SITE_CONFIG.lastVerifiedDate} &middot;{" "}
+              Last Verified: {siteConfig.lastVerifiedDate} &middot;{" "}
               <Link href="/disclaimer" className="hover:text-champagne-light">
                 Disclaimer
               </Link>{" "}
               &middot;{" "}
               <Link href="/privacy-policy" className="hover:text-champagne-light">
                 Privacy Policy
+              </Link>{" "}
+              &middot;{" "}
+              <Link href="/enquire" className="hover:text-champagne-light">
+                Enquire
               </Link>
             </p>
           </div>

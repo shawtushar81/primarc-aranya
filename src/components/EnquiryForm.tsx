@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Info } from "lucide-react";
 import { PROJECT_DATA } from "@/data/projectData";
 import { PORTAL_DISCLAIMER } from "@/data/siteContent";
+import { suppressLeadNudgeForSession } from "@/lib/nudge";
 import { getStoredUtmAttribution } from "@/lib/utm";
 
 interface FormState {
@@ -93,6 +94,7 @@ export function EnquiryForm() {
         return;
       }
 
+      suppressLeadNudgeForSession();
       const params = new URLSearchParams({
         bhk: form.configuration,
         intent: "Brochure & Official Cost Sheet",

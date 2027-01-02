@@ -34,9 +34,44 @@ function toAbsoluteUrl(path: string) {
   return path === "/" ? base : `${base}${path}`;
 }
 
+function getConditionalAggregateOffer(): Record<string, unknown> | undefined {
+  if (!SITE_CONFIG.officialPricingReleased) {
+    return undefined;
+  }
+
+  const validUnits = PROJECT_DATA.configurations.filter(
+    (unit) => typeof unit.minPriceInr === "number" && unit.minPriceInr > 0
+  );
+
+  if (validUnits.length === 0) {
+    return undefined;
+  }
+
+  const lowPrice = Math.min(
+    ...validUnits.map((unit) => unit.minPriceInr as number)
+  );
+  const highPrice = Math.max(
+    ...validUnits.map(
+      (unit) =>
+        (typeof unit.maxPriceInr === "number" && unit.maxPriceInr > 0
+          ? unit.maxPriceInr
+          : unit.minPriceInr) as number
+    )
+  );
+
+  return {
+    "@type": "AggregateOffer",
+    priceCurrency: "INR",
+    lowPrice,
+    highPrice,
+    offerCount: validUnits.length,
+  };
+}
+
 export function buildSchemaObject(input: SchemaInput): Record<string, unknown> {
   switch (input.type) {
-    case "ApartmentComplex":
+    case "ApartmentComplex": {
+      const offers = getConditionalAggregateOffer();
       return {
         "@context": "https://schema.org",
         "@type": "ApartmentComplex",
@@ -73,7 +108,9 @@ export function buildSchemaObject(input: SchemaInput): Record<string, unknown> {
           name: PROJECT_DATA.developer,
         },
         openingHours: PROJECT_DATA.siteOfficeHours,
+        ...(offers ? { offers } : {}),
       };
+    }
 
     case "FAQPage":
       return {
@@ -111,8 +148,9 @@ export function buildSchemaObject(input: SchemaInput): Record<string, unknown> {
         image: toAbsoluteUrl(PROJECT_IMAGES.hero.src),
         datePublished:
           input.article.datePublished ?? SITE_CONFIG.lastVerifiedDate,
-        dateModified:
-          input.article.dateModified ?? SITE_CONFIG.lastVerifiedDate,
+        dateModified: SITE_CONFIG.officialPricingReleased
+          ? SITE_CONFIG.lastPriceUpdatedDate
+          : (input.article.dateModified ?? SITE_CONFIG.lastVerifiedDate),
         author: {
           "@type": "Organization",
           name: SITE_CONFIG.brandPortalName,

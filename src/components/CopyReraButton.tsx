@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { trackWbreraCopy } from "@/lib/analytics";
 
 interface CopyReraButtonProps {
   value: string;
@@ -13,6 +14,7 @@ export function CopyReraButton({ value }: CopyReraButtonProps) {
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(value);
+      trackWbreraCopy();
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -22,6 +24,7 @@ export function CopyReraButton({ value }: CopyReraButtonProps) {
       textArea.select();
       document.execCommand("copy");
       document.body.removeChild(textArea);
+      trackWbreraCopy();
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     }

@@ -6,6 +6,7 @@ import { useLeadModal } from "@/components/LeadModalContext";
 interface OpenLeadButtonProps {
   bhk?: string;
   source?: string;
+  intent?: string;
   className?: string;
   children: ReactNode;
 }
@@ -13,6 +14,7 @@ interface OpenLeadButtonProps {
 export function OpenLeadButton({
   bhk,
   source = "Page Button",
+  intent,
   className,
   children,
 }: OpenLeadButtonProps) {
@@ -21,7 +23,7 @@ export function OpenLeadButton({
   return (
     <button
       type="button"
-      onClick={() => openLeadModal({ bhk, source })}
+      onClick={() => openLeadModal({ bhk, source, intent })}
       className={className}
     >
       {children}

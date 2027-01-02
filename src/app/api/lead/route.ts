@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PROJECT_DATA } from "@/data/projectData";
+import { ACTIVE_PROJECT } from "@/config";
 
 interface LeadRequestBody {
   name?: unknown;
@@ -9,11 +9,16 @@ interface LeadRequestBody {
   sourcePage?: unknown;
   companyWebsite?: unknown;
   utm?: Record<string, unknown>;
+  visitDetails?: {
+    date?: unknown;
+    slot?: unknown;
+    visitType?: unknown;
+  };
 }
 
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 const ALLOWED_BHK = new Set<string>(
-  PROJECT_DATA.configurations.map((config) => config.bhk)
+  ACTIVE_PROJECT.project.configurations.map((config) => config.bhk)
 );
 const WEBHOOK_TIMEOUT_MS = 4000;
 
@@ -133,7 +138,10 @@ export async function POST(request: Request) {
   // Hidden offscreen honeypot check: silently acknowledge bots without persisting
   const honeypot = cleanString(body.companyWebsite, 200);
   if (honeypot.length > 0) {
-    return NextResponse.json({ ok: true }, { status: 200 });
+    return NextResponse.json(
+      { ok: true, projectSlug: ACTIVE_PROJECT.slug },
+      { status: 200 }
+    );
   }
 
   const name = cleanString(body.name, 120);
@@ -155,8 +163,7 @@ export async function POST(request: Request) {
   }
 
   if (!ALLOWED_BHK.has(bhk)) {
-    fieldErrors.bhk =
-      "Please select a valid configuration (3 BHK, 3.5 BHK, 4 BHK, 4.5 BHK, or 5 BHK).";
+    fieldErrors.bhk = `Please select a valid configuration (${Array.from(ALLOWED_BHK).join(", ")}).`;
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -170,8 +177,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const utmInput =
-    body.utm && typeof body.utm === "object" ? body.utm : {};
+  const utmInput = body.utm && typeof body.utm === "object" ? body.utm : {};
 
   const utm = {
     utm_source: cleanString(utmInput.utm_source, 200),
@@ -185,8 +191,9 @@ export async function POST(request: Request) {
   };
 
   const leadRecord = {
-    project_name: PROJECT_DATA.name,
-    wbrera_number: PROJECT_DATA.wbreraNumber,
+    project_slug: ACTIVE_PROJECT.slug,
+    project_name: ACTIVE_PROJECT.project.name,
+    wbrera_number: ACTIVE_PROJECT.project.wbreraNumber,
     name,
     phone,
     bhk,
@@ -195,16 +202,35 @@ export async function POST(request: Request) {
     ...utm,
   };
 
+  const visitDetails =
+    body.visitDetails && typeof body.visitDetails === "object"
+      ? {
+          date: cleanString(body.visitDetails.date, 60),
+          slot: cleanString(body.visitDetails.slot, 60),
+          visitType: cleanString(body.visitDetails.visitType, 80),
+        }
+      : undefined;
+
   const [supabaseResult, webhookResult] = await Promise.all([
     persistToSupabase(leadRecord),
     forwardToWebhook({
-      ...leadRecord,
+      projectSlug: ACTIVE_PROJECT.slug,
+      projectName: ACTIVE_PROJECT.project.name,
+      wbreraNumber: ACTIVE_PROJECT.project.wbreraNumber,
+      name,
+      phone,
+      bhk,
+      intent,
+      sourcePage,
+      utm,
+      ...(visitDetails ? { visitDetails } : {}),
       submittedAt: new Date().toISOString(),
     }),
   ]);
 
   if (
-    (supabaseResult.attempted && !supabaseResult.ok) &&
+    supabaseResult.attempted &&
+    !supabaseResult.ok &&
     (!webhookResult.attempted || !webhookResult.ok)
   ) {
     return NextResponse.json(
@@ -217,5 +243,12 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true }, { status: 200 });
+  return NextResponse.json(
+    {
+      ok: true,
+      projectSlug: ACTIVE_PROJECT.slug,
+      projectName: ACTIVE_PROJECT.project.name,
+    },
+    { status: 200 }
+  );
 }

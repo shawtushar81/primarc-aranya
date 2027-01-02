@@ -22,7 +22,9 @@ import { DiscrepancyBanner } from "@/components/DiscrepancyBanner";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { OpenLeadButton } from "@/components/OpenLeadButton";
-import { SiblingLinks } from "@/components/SiblingLinks";
+import { RelatedPagesStrip } from "@/components/RelatedPagesStrip";
+import { WbreraLink } from "@/components/WbreraLink";
+import { YouTubeFacade } from "@/components/YouTubeFacade";
 import {
   NEARBY_COMPETITORS,
   PRIMARC_AAHANA_COMPARISON,
@@ -126,7 +128,7 @@ export default function HomePage() {
                   <ShieldCheck className="h-4 w-4 shrink-0 text-champagne-light" />
                   WBRERA:{" "}
                   <strong className="font-mono font-semibold text-limestone">
-                    {PROJECT_DATA.wbreraNumber}
+                    <WbreraLink className="inline-flex items-center gap-1.5 underline decoration-champagne/70 underline-offset-4 hover:text-champagne-light" />
                   </strong>
                 </span>
                 <span className="text-limestone/50">
@@ -140,7 +142,7 @@ export default function HomePage() {
                 src={PROJECT_IMAGES.hero.src}
                 alt={PROJECT_IMAGES.hero.alt}
                 caption={PROJECT_IMAGES.hero.caption}
-                aspectClass="aspect-[16/10]"
+                aspectClass="aspect-[16/9]"
                 priority
               />
             </div>
@@ -207,7 +209,7 @@ export default function HomePage() {
                 src={PROJECT_IMAGES.courtyard.src}
                 alt={PROJECT_IMAGES.courtyard.alt}
                 caption={PROJECT_IMAGES.courtyard.caption}
-                aspectClass="aspect-[4/3]"
+                aspectClass="aspect-[16/9]"
               />
             </div>
             <div className="lg:col-span-6">
@@ -433,7 +435,9 @@ export default function HomePage() {
           <p className="mt-3 max-w-3xl text-xs leading-relaxed text-charcoal-muted">
             Grouped from current project disclosures (30+ planned clubhouse &amp;
             landscape features across phases). Confirm final club inventory in the
-            sanctioned WBRERA filing ({PROJECT_DATA.wbreraNumber}).
+            sanctioned WBRERA filing (
+            <WbreraLink className="inline-flex items-center gap-1 font-mono font-semibold text-forest underline decoration-champagne underline-offset-2 hover:text-champagne" />
+            ).
           </p>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -563,8 +567,8 @@ export default function HomePage() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {(
               [
-                { data: PRIMARC_AAHANA_COMPARISON.aaranya, featured: true },
-                { data: PRIMARC_AAHANA_COMPARISON.aahana, featured: false },
+                { data: PRIMARC_AAHANA_COMPARISON.primary, featured: true },
+                { data: PRIMARC_AAHANA_COMPARISON.secondary, featured: false },
               ] as const
             ).map(({ data, featured }) => (
               <div
@@ -681,6 +685,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* On-Site Walkthrough / YouTube Facade */}
+      <section className="border-t hairline-forest bg-limestone py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
+          <YouTubeFacade />
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="border-t hairline-forest bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
@@ -711,7 +722,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SiblingLinks currentPath="/" />
+      <RelatedPagesStrip currentPath="/" />
     </>
   );
 }

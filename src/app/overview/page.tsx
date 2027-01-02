@@ -103,7 +103,7 @@ export default function OverviewPage() {
                 src={PROJECT_IMAGES.courtyard.src}
                 alt={PROJECT_IMAGES.courtyard.alt}
                 caption={PROJECT_IMAGES.courtyard.caption}
-                aspectClass="aspect-[4/3]"
+                aspectClass="aspect-[16/9]"
               />
 
               <div className="border hairline-forest bg-white p-6">

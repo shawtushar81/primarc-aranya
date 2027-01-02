@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Lock, Maximize2 } from "lucide-react";
+import { Check, Lock, Maximize2, MessageCircle } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
 import { PROJECT_DATA, type UnitConfiguration } from "@/data/projectData";
+import { trackBhkTabSwitch, trackWhatsAppClick } from "@/lib/analytics";
+import { getStoredUtmAttribution } from "@/lib/utm";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 function BlueprintPreview({ config }: { config: UnitConfiguration }) {
   const { openLeadModal } = useLeadModal();
@@ -87,7 +90,10 @@ export function FloorPlanTabs() {
               role="tab"
               aria-selected={isActive}
               aria-controls={`panel-${config.id}`}
-              onClick={() => setActiveId(config.id)}
+              onClick={() => {
+                setActiveId(config.id);
+                trackBhkTabSwitch(config.bhk);
+              }}
               className={`border px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
                 isActive
                   ? "border-forest bg-forest text-champagne-light shadow-sm"
@@ -197,6 +203,30 @@ export function FloorPlanTabs() {
           >
             Request {activeConfig.bhk} Cost Sheet &amp; PDF
           </button>
+
+          <a
+            href={buildWhatsAppUrl({
+              pagePath: "/floor-plans",
+              bhk: activeConfig.bhk,
+              intent: `the ${activeConfig.bhk} floor plan PDF & carpet details`,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              trackWhatsAppClick("floor_plans_panel", activeConfig.bhk);
+              const latest = getStoredUtmAttribution();
+              e.currentTarget.href = buildWhatsAppUrl({
+                pagePath: "/floor-plans",
+                bhk: activeConfig.bhk,
+                intent: `the ${activeConfig.bhk} floor plan PDF & carpet details`,
+                utmSource: latest.utm_source,
+              });
+            }}
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-champagne px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-forest transition-colors hover:bg-champagne hover:text-forest-deep"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Get {activeConfig.bhk} Plan on WhatsApp
+          </a>
         </div>
       </div>
     </div>

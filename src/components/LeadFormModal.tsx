@@ -1,11 +1,12 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ShieldCheck, X } from "lucide-react";
+import { suppressLeadNudgeForSession } from "@/lib/nudge";
 import type { UtmAttribution } from "@/lib/utm";
 import { getStoredUtmAttribution } from "@/lib/utm";
-import { PROJECT_DATA } from "@/data/projectData";
+import { PROJECT_DATA, SITE_CONFIG } from "@/data/projectData";
 import { PORTAL_DISCLAIMER } from "@/data/siteContent";
 
 interface LeadFormModalProps {
@@ -29,11 +30,13 @@ export function LeadFormModal({
 }: LeadFormModalProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [bhk, setBhk] = useState(defaultBhk);
-  const [companyWebsite, setCompanyWebsite] = useState(""); // honeypot
+  const [companyWebsite, setCompanyWebsite] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -45,19 +48,35 @@ export function LeadFormModal({
   useEffect(() => {
     if (!isOpen) return;
 
+    // Remember triggering element to restore focus on close
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape" && !submitting) {
+        onClose();
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
+    // Move focus inside dialog cleanly
+    const focusTimer = window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 0);
+
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, submitting]);
 
   if (!isOpen) return null;
 
@@ -82,7 +101,7 @@ export function LeadFormModal({
       return;
     }
 
-    if (!INDIAN_MOBILE_CHECK(cleanedPhone)) {
+    if (!INDIAN_PHONE_REGEX.test(cleanedPhone)) {
       setError(
         "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9."
       );
@@ -133,6 +152,7 @@ export function LeadFormModal({
         return;
       }
 
+      suppressLeadNudgeForSession();
       const params = new URLSearchParams({
         bhk,
         intent: defaultIntent,
@@ -184,7 +204,6 @@ export function LeadFormModal({
 
         <div className="px-6 py-6 sm:px-8">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            {/* Hidden UTM tracking fields */}
             <input type="hidden" name="utm_source" value={utmParams.utm_source} />
             <input type="hidden" name="utm_medium" value={utmParams.utm_medium} />
             <input
@@ -241,6 +260,7 @@ export function LeadFormModal({
                 Full Name *
               </label>
               <input
+                ref={nameInputRef}
                 id="modal-name"
                 name="name"
                 type="text"
@@ -312,9 +332,10 @@ export function LeadFormModal({
                 className="mt-0.5 h-4 w-4 shrink-0 accent-forest"
               />
               <span>
-                I agree to receive project details from an{" "}
-                <strong>{PORTAL_DISCLAIMER.role}</strong> and understand all
-                final specifications should be verified on WBRERA.
+                I agree to receive project details from{" "}
+                <strong>{SITE_CONFIG.partnerCompanyName}</strong> (
+                {PORTAL_DISCLAIMER.role}) and understand all final
+                specifications should be verified on WBRERA.
               </span>
             </label>
 
@@ -337,8 +358,4 @@ export function LeadFormModal({
       </div>
     </div>
   );
-}
-
-function INDIAN_MOBILE_CHECK(phone: string): boolean {
-  return INDIAN_PHONE_REGEX.test(phone);
 }

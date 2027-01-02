@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-forest: #133128;
-  --color-forest-deep: #0c221b;
-  --color-forest-soft: #1b4337;
-  --color-limestone: #f7f5f0;
-  --color-limestone-dark: #ece8de;
-  --color-champagne: #b89552;
-  --color-champagne-light: #d2b47a;
-  --color-charcoal: #1c1c1c;
-  --color-charcoal-muted: #4a4a48;
+  --color-forest: var(--color-brand-primary);
+  --color-forest-deep: var(--color-brand-primary-deep);
+  --color-forest-soft: var(--color-brand-primary-soft);
+  --color-limestone: var(--color-brand-surface);
+  --color-limestone-dark: var(--color-brand-surface-dark);
+  --color-champagne: var(--color-brand-accent);
+  --color-champagne-light: var(--color-brand-accent-light);
+  --color-charcoal: var(--color-brand-ink);
+  --color-charcoal-muted: var(--color-brand-ink-muted);
 
   --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
@@ -18,14 +18,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f7f5f0;
-    color: #1c1c1c;
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ink);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #f7f5f0;
-    color: #1c1c1c;
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ink);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -40,15 +40,29 @@
   }
 
   ::selection {
-    background-color: #133128;
-    color: #f7f5f0;
+    background-color: var(--color-brand-primary);
+    color: var(--color-brand-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 .hairline-gold {
-  border-color: rgba(184, 149, 82, 0.35);
+  border-color: color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
 }
 
 .hairline-forest {
-  border-color: rgba(19, 49, 40, 0.14);
+  border-color: color-mix(in srgb, var(--color-brand-primary) 14%, transparent);
 }

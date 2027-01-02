@@ -22,16 +22,16 @@ export function SiteHeader() {
           onClick={() => setMobileOpen(false)}
         >
           <span className="font-serif text-2xl font-medium tracking-[0.06em] text-limestone transition-colors group-hover:text-champagne-light sm:text-[1.7rem]">
-            PRIMARC AARANYA
+            {PROJECT_DATA.name.toUpperCase()}
           </span>
           <span className="mt-1 text-[0.65rem] font-medium uppercase tracking-[0.26em] text-champagne-light/90">
-            Bosepukur &middot; Kasba &middot; Kolkata
+            {PROJECT_DATA.shortLocalityLabel}
           </span>
         </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-4 lg:flex xl:gap-7"
+          className="hidden items-center gap-3.5 lg:flex xl:gap-6"
         >
           {NAV_ITEMS.filter((item) => item.href !== "/enquire").map((item) => {
             const isActive = pathname === item.href;
